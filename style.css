@@ -180,5 +180,5 @@ li {
 /* Classe usada no exercício de riscar item */
 .completed {
   text-decoration: line-through;
-  color: gray;
+  color: #4b5563;
 }
