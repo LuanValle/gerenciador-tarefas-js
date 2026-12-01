@@ -60,7 +60,7 @@ function renderTasks() {
     //clique duplo para editar
     li.addEventListener("dblclick", function(event){
       event.stopImmediatePropagation();
-      const textoNovo = prompt("editar texto ");
+      const textoNovo = prompt("Editar tarefa:", tasks[i].text);
       if(textoNovo === null)return;
       if(textoNovo.trim() === "")return;
 

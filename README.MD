@@ -9,7 +9,7 @@ sem o uso de frameworks, simulando o funcionamento de aplicações modernas.
 
 - Adicionar tarefas com validações
 - Marcar e desmarcar tarefas como concluídas
-- Editar tarefas com duplo clique
+- Editar tarefas com duplo clique, com o título atual já preenchido
 - Remover a primeira e a última tarefa
 - Remover todas as tarefas concluídas
 - Contadores automáticos:

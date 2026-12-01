@@ -49,7 +49,7 @@ function startApp(initialTasks = [], answer = null, storage = { tasks: JSON.stri
       setItem: (key, value) => { storage[key] = value; },
     },
     alert: message => alerts.push(message), console: { log: (...args) => logs.push(args) },
-    prompt: () => typeof answer === 'function' ? answer() : answer,
+    prompt: (...args) => typeof answer === 'function' ? answer(...args) : answer,
   });
   return { elements, alerts, logs, stored: () => JSON.parse(storage.tasks) };
 }
@@ -366,4 +366,17 @@ test('bulk removal removes a renamed completed task and preserves pending tasks'
   assert.equal(app.elements.total.textContent, 'Total de tarefas: 1');
   assert.equal(app.elements.done.textContent, 'Concluidas: 0');
   assert.equal(app.elements.pending.textContent, 'Pendentes: 1');
+});
+
+test('editing prefills the selected task title, without changing it on cancel', () => {
+  const prompts = [];
+  const app = startApp(initial, (_message, defaultValue) => {
+    prompts.push(defaultValue);
+    return null;
+  });
+
+  edit(app, 1);
+
+  assert.deepEqual(prompts, ['treinar']);
+  assert.deepEqual(app.stored(), initial);
 });
