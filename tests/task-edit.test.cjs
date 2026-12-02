@@ -13,6 +13,7 @@ function startApp(initialTasks = [], answer = null, storage = { tasks: JSON.stri
       this.handlers = {};
       this.textContent = '';
       this.value = '';
+      this.disabled = false;
       const classes = new Set();
       this.classList = {
         add: name => classes.add(name),
@@ -35,7 +36,7 @@ function startApp(initialTasks = [], answer = null, storage = { tasks: JSON.stri
       return this.children.filter(child => child.tagName === 'li');
     }
     focus() {}
-    click() { this.handlers.click(); }
+    click() { if (!this.disabled) this.handlers.click(); }
   }
   const ids = ['itemInput', 'addBtn', 'list', 'total', 'done', 'pending',
     'removeLastBtn', 'removeFirstBtn', 'vconsistencia', 'dompraarray', 'removecompleted'];
@@ -366,4 +367,34 @@ test('bulk removal removes a renamed completed task and preserves pending tasks'
   assert.equal(app.elements.total.textContent, 'Total de tarefas: 1');
   assert.equal(app.elements.done.textContent, 'Concluidas: 0');
   assert.equal(app.elements.pending.textContent, 'Pendentes: 1');
+});
+
+test('removal controls reflect empty, pending and completed states', () => {
+  const app = startApp();
+  const { removeFirstBtn, removeLastBtn, removecompleted, addBtn, itemInput, list } = app.elements;
+  const state = () => [removeFirstBtn.disabled, removeLastBtn.disabled, removecompleted.disabled];
+  assert.deepEqual(state(), [true, true, true]);
+
+  itemInput.value = 'estudar';
+  addBtn.click();
+  assert.deepEqual(state(), [false, false, true]);
+
+  list.children[0].click();
+  assert.deepEqual(state(), [false, false, false]);
+  list.children[0].click();
+  assert.deepEqual(state(), [false, false, true]);
+
+  list.children[0].click();
+  removecompleted.click();
+  assert.deepEqual(state(), [true, true, true]);
+  assert.deepEqual(app.stored(), []);
+});
+
+test('restored completed task enables removal until the list is cleared', () => {
+  const app = startApp([{ text: 'estudar', completed: true }]);
+  assert.equal(app.elements.removecompleted.disabled, false);
+  app.elements.removeLastBtn.click();
+  assert.equal(app.elements.removecompleted.disabled, true);
+  assert.equal(app.elements.removeFirstBtn.disabled, true);
+  assert.equal(app.elements.removeLastBtn.disabled, true);
 });

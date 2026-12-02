@@ -159,6 +159,13 @@ li:hover {
   background-color: #b91c1c;
 }
 
+.actions button:disabled {
+  background-color: #e5e7eb;
+  color: #4b5563;
+  cursor: not-allowed;
+  transform: none;
+}
+
 
 ul {
   padding: 0;
