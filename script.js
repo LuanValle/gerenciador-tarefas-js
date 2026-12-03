@@ -91,13 +91,13 @@ function updateCounters() {
 function isValidTaskText(text, editingIndex = -1) {
   //nao deixa entrar com menos de 3 caracteres
   if(text.length < 3){
-    alert("digite um valor maior que 3 caracteres!");
+    alert("Digite pelo menos 3 caracteres.");
     return false;
   }
 
   //nao adciona se for maior que 20 caracteres
   if(text.length > 20){
-    alert("limite de caracteres atingido!");
+    alert("Digite no máximo 20 caracteres.");
     return false;
   }
 

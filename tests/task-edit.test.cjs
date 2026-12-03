@@ -367,3 +367,28 @@ test('bulk removal removes a renamed completed task and preserves pending tasks'
   assert.equal(app.elements.done.textContent, 'Concluidas: 0');
   assert.equal(app.elements.pending.textContent, 'Pendentes: 1');
 });
+
+test('a short title explains the minimum for both creation and editing', () => {
+  const app = startApp(initial, 'ab');
+  app.elements.itemInput.value = 'ab';
+  app.elements.addBtn.click();
+  edit(app);
+  assert.deepEqual(app.alerts, [
+    'Digite pelo menos 3 caracteres.',
+    'Digite pelo menos 3 caracteres.',
+  ]);
+  assert.deepEqual(app.stored(), initial);
+});
+
+test('a long title explains the maximum for both creation and editing', () => {
+  const title = 'abcdefghijklmnopqrstu';
+  const app = startApp(initial, title);
+  app.elements.itemInput.value = title;
+  app.elements.addBtn.click();
+  edit(app);
+  assert.deepEqual(app.alerts, [
+    'Digite no máximo 20 caracteres.',
+    'Digite no máximo 20 caracteres.',
+  ]);
+  assert.deepEqual(app.stored(), initial);
+});
