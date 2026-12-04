@@ -37,7 +37,7 @@ function startApp(initialTasks = [], answer = null, storage = { tasks: JSON.stri
     focus() {}
     click() { this.handlers.click(); }
   }
-  const ids = ['itemInput', 'addBtn', 'list', 'total', 'done', 'pending',
+  const ids = ['itemInput', 'addBtn', 'list', 'emptyState', 'total', 'done', 'pending',
     'removeLastBtn', 'removeFirstBtn', 'vconsistencia', 'dompraarray', 'removecompleted'];
   const elements = Object.fromEntries(ids.map(id => [id, new Element()]));
   const alerts = [];
@@ -366,4 +366,29 @@ test('bulk removal removes a renamed completed task and preserves pending tasks'
   assert.equal(app.elements.total.textContent, 'Total de tarefas: 1');
   assert.equal(app.elements.done.textContent, 'Concluidas: 0');
   assert.equal(app.elements.pending.textContent, 'Pendentes: 1');
+});
+
+test('empty-state message stays outside task rows and returns after the final removal', () => {
+  const app = startApp([]);
+  const { emptyState, list, itemInput, addBtn, removeLastBtn } = app.elements;
+  assert.equal(emptyState.hidden, false);
+  assert.equal(list.children.length, 0);
+
+  itemInput.value = 'ler livro';
+  addBtn.click();
+  assert.equal(emptyState.hidden, true);
+  assert.deepEqual(list.children.map(row => row.tagName), ['li']);
+
+  removeLastBtn.click();
+  assert.equal(emptyState.hidden, false);
+  assert.equal(list.children.length, 0);
+  assert.deepEqual(app.stored(), []);
+});
+
+test('empty task list passes consistency and converts to an empty array', () => {
+  const app = startApp([]);
+  app.elements.vconsistencia.click();
+  assert.deepEqual(app.alerts, ['tudo esta consistente!']);
+  app.elements.dompraarray.click();
+  assert.equal(app.logs.at(-1)[1].length, 0);
 });
