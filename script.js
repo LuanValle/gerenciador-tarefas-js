@@ -2,6 +2,7 @@
 const input = document.getElementById("itemInput");
 const addBtn = document.getElementById("addBtn");
 const list = document.getElementById("list");
+const emptyState = document.getElementById("emptyState");
 const total = document.getElementById("total");
 const done = document.getElementById("done");
 const pending = document.getElementById("pending");
@@ -29,13 +30,7 @@ renderTasks();
 function renderTasks() {
   list.innerHTML = "";
 
-  if (tasks.length === 0) {
-  const empty = document.createElement("p");
-  empty.className = "empty";
-  empty.textContent = "Nenhuma tarefa adicionada ainda.";
-  list.appendChild(empty);
-}
-
+  emptyState.hidden = tasks.length !== 0;
 
   for (let i = 0; i < tasks.length; i++) {
     const li = document.createElement("li");
