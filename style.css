@@ -182,3 +182,17 @@ li {
   text-decoration: line-through;
   color: gray;
 }
+
+
+/* Mantém o feedback de cor sem deslocar a interface. */
+@media (prefers-reduced-motion: reduce) {
+  button,
+  li {
+    transition: none;
+  }
+
+  button:active,
+  li:hover {
+    transform: none;
+  }
+}
