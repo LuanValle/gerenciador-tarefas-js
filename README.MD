@@ -73,7 +73,21 @@ a aparência no navegador ou persistência real após recarregar. Não há etapa
 de build ou lint configurada nesta branch. As suítes de outros PRs não estão
 integradas a esta versão.
 
-### Roteiro manual no navegador (pendente de execução)
+### Resultado observado em Chromium (07/12/2026)
+
+O roteiro abaixo passou em 6 de 6 etapas no Chromium 158.0.8127.0,
+com Playwright enviando cliques nativos e respondendo aos diálogos do
+navegador. O teste abriu `index.html` por `file://` em dois contextos
+isolados, com larguras de 1280 e 375 px, sem dados reais. A recarga
+preservou os títulos, a ordem, a conclusão e os contadores. Não houve
+erros JavaScript na página.
+
+Referência: commit [4dffc2e](https://github.com/LuanValle/gerenciador-tarefas-js/commit/4dffc2e86ac5ea8b243edabcaaac614324b8a5a1),
+cuja árvore de arquivos é idêntica à do merge [454d80c](https://github.com/LuanValle/gerenciador-tarefas-js/commit/454d80c9af36a5ea8cc0429b7fce92220e06c2e2).
+O teste foi automatizado; não abrange toque, aparelho físico, outros
+navegadores nem inspeção visual manual.
+
+### Roteiro para reproduzir no navegador
 
 Use um perfil de teste separado e somente tarefas fictícias, sem limpar o
 armazenamento do perfil em que você mantém tarefas reais. Abra `index.html`
