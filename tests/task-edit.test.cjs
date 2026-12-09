@@ -11,6 +11,7 @@ function startApp(initialTasks = [], answer = null, storage = { tasks: JSON.stri
       this.tagName = tagName;
       this.children = [];
       this.handlers = {};
+      this.attributes = {};
       this.textContent = '';
       this.value = '';
       const classes = new Set();
@@ -28,6 +29,7 @@ function startApp(initialTasks = [], answer = null, storage = { tasks: JSON.stri
     set textContent(value) { this.text = value; this.children = []; }
     get textContent() { return this.text + this.children.map(child => child.textContent).join(''); }
     set innerHTML(value) { this.children = []; }
+    setAttribute(name, value) { this.attributes[name] = value; }
     appendChild(child) { this.children.push(child); }
     addEventListener(type, handler) { this.handlers[type] = handler; }
     querySelectorAll(selector) {
@@ -366,4 +368,33 @@ test('bulk removal removes a renamed completed task and preserves pending tasks'
   assert.equal(app.elements.total.textContent, 'Total de tarefas: 1');
   assert.equal(app.elements.done.textContent, 'Concluidas: 0');
   assert.equal(app.elements.pending.textContent, 'Pendentes: 1');
+});
+
+
+test('task checkbox keeps its name and completion in sync with the row and storage', () => {
+  const app = startApp(initial, 'Ler Livro');
+  const row = app.elements.list.children[1];
+  const checkbox = row.children.find(child => child.type === 'checkbox');
+  assert.ok(checkbox, "expected a native checkbox for task completion");
+  assert.equal(checkbox.attributes['aria-label'], 'Concluir tarefa: treinar');
+  assert.equal(checkbox.checked, false);
+
+  row.click();
+  assert.equal(checkbox.checked, true);
+  assert.equal(app.stored()[1].completed, true);
+
+  checkbox.checked = false;
+  let stopped = 0;
+  checkbox.handlers.click({ stopPropagation() { stopped++; } });
+  checkbox.handlers.dblclick({ stopPropagation() { stopped++; } });
+  checkbox.handlers.change();
+  assert.equal(stopped, 2);
+  assert.equal(row.classList.contains('completed'), false);
+  assert.equal(app.stored()[1].completed, false);
+  assert.equal(app.elements.done.textContent, 'Concluidas: 1');
+
+  edit(app, 1);
+  const edited = app.elements.list.children[1].children.find(child => child.type === 'checkbox');
+  assert.equal(edited.attributes['aria-label'], 'Concluir tarefa: ler livro');
+  assert.equal(edited.checked, false);
 });

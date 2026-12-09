@@ -124,6 +124,20 @@ li {
   transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
+.task-checkbox {
+  order: -1;
+  flex: 0 0 auto;
+  inline-size: 24px;
+  block-size: 24px;
+  margin: 0 10px 0 2px;
+  cursor: pointer;
+}
+
+.task-checkbox:focus-visible {
+  outline: 2px solid #1e40af;
+  outline-offset: 2px;
+}
+
 li:hover {
   transform: translateX(3px);
   background-color: #e5e7eb;
