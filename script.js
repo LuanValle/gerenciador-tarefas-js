@@ -40,22 +40,36 @@ function renderTasks() {
   for (let i = 0; i < tasks.length; i++) {
     const li = document.createElement("li");
     const span = document.createElement("span");
+    const checkbox = document.createElement("input");
 
     span.textContent = tasks[i].text;
+    checkbox.type = "checkbox";
+    checkbox.className = "task-checkbox";
+    checkbox.checked = tasks[i].completed;
+    checkbox.setAttribute("aria-label", "Concluir tarefa: " + tasks[i].text);
 
     //se estiver concluida, aplica a classe:
     if(tasks[i].completed){
       li.classList.add("completed");
     }
 
-    //clique simples: alterna concluido / nao concluido:
-    li.addEventListener("click", function(){
-      tasks[i].completed = !tasks[i].completed;
+    function setCompleted(completed) {
+      tasks[i].completed = completed;
+      checkbox.checked = completed;
       // Preserve o alvo entre os dois cliques que formam dblclick.
       li.classList.toggle("completed", tasks[i].completed);
       updateCounters();
       saveTasks();
+    }
+
+    // Clique na linha continua alternando a conclusão.
+    li.addEventListener("click", function(){
+      setCompleted(!tasks[i].completed);
     });
+    // A caixa também funciona com Tab + Espaço, sem acionar a linha.
+    checkbox.addEventListener("click", event => event.stopPropagation());
+    checkbox.addEventListener("dblclick", event => event.stopPropagation());
+    checkbox.addEventListener("change", () => setCompleted(checkbox.checked));
 
     //clique duplo para editar
     li.addEventListener("dblclick", function(event){
@@ -74,6 +88,7 @@ function renderTasks() {
 
 
     li.appendChild(span);
+    li.appendChild(checkbox);
     list.appendChild(li);
   }
 
