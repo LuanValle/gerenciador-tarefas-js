@@ -367,3 +367,39 @@ test('bulk removal removes a renamed completed task and preserves pending tasks'
   assert.equal(app.elements.done.textContent, 'Concluidas: 0');
   assert.equal(app.elements.pending.textContent, 'Pendentes: 1');
 });
+
+test('adding rejects the same accented title represented with separate code points', () => {
+  const legacy = [{ text: 'cafe\u0301', completed: true }];
+  const app = startApp(legacy);
+  app.elements.itemInput.value = '  CAFÉ  ';
+  app.elements.itemInput.handlers.keydown({ key: 'Enter' });
+  assert.deepEqual(app.alerts, ['essa tarefa ja existe!']);
+  assert.deepEqual(app.stored(), legacy);
+  assert.equal(app.elements.total.textContent, 'Total de tarefas: 1');
+});
+
+test('editing rejects an equivalent accented title on another row', () => {
+  const existing = [{ text: 'café', completed: false }, initial[0]];
+  const app = startApp(existing, 'CAFE\u0301');
+  edit(app, 1);
+  assert.deepEqual(app.alerts, ['essa tarefa ja existe!']);
+  assert.deepEqual(app.stored(), existing);
+});
+
+test('normalized accented title is stored; a title without the accent remains distinct', () => {
+  const app = startApp();
+  for (const title of ['CAFE\u0301', 'cafe']) {
+    app.elements.itemInput.value = title;
+    app.elements.addBtn.click();
+  }
+  assert.deepEqual(app.alerts, []);
+  assert.deepEqual(app.stored().map(task => task.text), ['café', 'cafe']);
+});
+
+test('length limit is measured after canonical composition', () => {
+  const app = startApp();
+  app.elements.itemInput.value = 'A'.repeat(19) + 'E\u0301';
+  app.elements.addBtn.click();
+  assert.deepEqual(app.alerts, []);
+  assert.deepEqual(app.stored().map(task => task.text), ['a'.repeat(19) + 'é']);
+});
