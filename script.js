@@ -64,10 +64,10 @@ function renderTasks() {
       if(textoNovo === null)return;
       if(textoNovo.trim() === "")return;
 
-      const text = textoNovo.trim();
+      const text = normalizeTaskText(textoNovo);
       if (!isValidTaskText(text, i)) return;
 
-      tasks[i].text = text.toLowerCase();
+      tasks[i].text = text;
       saveTasks();
       renderTasks();
     })
@@ -85,6 +85,11 @@ function updateCounters() {
   total.textContent = "Total de tarefas: " + tasks.length;
   pending.textContent = "Pendentes: " + tasks.filter(task => !task.completed).length;
   done.textContent = "Concluidas: " + tasks.filter(task => task.completed).length;
+}
+
+// NFC compõe grafias equivalentes sem remover acentos.
+function normalizeTaskText(text) {
+  return text.trim().toLowerCase().normalize("NFC");
 }
 
 // Mesmas regras para criar e editar; a tarefa atual não é uma duplicata.
@@ -114,7 +119,7 @@ function isValidTaskText(text, editingIndex = -1) {
   }
 
     //B2 verifica duplicado:
-  if (tasks.some((task, index) => index !== editingIndex && task.text === text.toLowerCase())){
+  if (tasks.some((task, index) => index !== editingIndex && normalizeTaskText(task.text) === text)){
     alert("essa tarefa ja existe!");
     return false;
   }
@@ -124,7 +129,7 @@ function isValidTaskText(text, editingIndex = -1) {
 
 // 🔹 4) FUNÇÃO DE ADICIONAR
 function addItem() {
-  const text = input.value.trim();
+  const text = normalizeTaskText(input.value);
 
   if (text === "") {
     alert("Digite um item válido");
@@ -143,7 +148,7 @@ function addItem() {
 
 
   tasks.push({
-    text: text.toLowerCase(),
+    text,
     completed: false
   });
 
