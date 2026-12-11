@@ -154,9 +154,9 @@ function addItem() {
   input.focus();
 }
 
-//adciona os itens apertando Enter
+// Enter confirma uma tarefa só depois de terminar a composição de texto.
 input.addEventListener("keydown", function(event){
-  if(event.key === "Enter"){
+  if(event.key === "Enter" && !event.isComposing){
     addItem();
   }
 });
