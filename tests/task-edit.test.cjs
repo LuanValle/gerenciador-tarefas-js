@@ -367,3 +367,18 @@ test('bulk removal removes a renamed completed task and preserves pending tasks'
   assert.equal(app.elements.done.textContent, 'Concluidas: 0');
   assert.equal(app.elements.pending.textContent, 'Pendentes: 1');
 });
+
+test('Enter preserva a composição de texto até uma confirmação separada', () => {
+  const app = startApp(initial);
+  const input = app.elements.itemInput;
+  input.value = 'ler diário';
+
+  input.handlers.keydown({ key: 'Enter', isComposing: true });
+  assert.deepEqual(app.stored(), initial);
+  assert.equal(input.value, 'ler diário');
+  assert.deepEqual(app.alerts, []);
+
+  input.handlers.keydown({ key: 'Enter', isComposing: false });
+  assert.deepEqual(app.stored(), [...initial, {text: 'ler diário', completed: false}]);
+  assert.equal(input.value, '');
+});
