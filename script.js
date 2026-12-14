@@ -68,7 +68,6 @@ function renderTasks() {
       if (!isValidTaskText(text, i)) return;
 
       tasks[i].text = text.toLowerCase();
-      saveTasks();
       renderTasks();
     })
 
