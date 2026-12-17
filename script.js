@@ -135,7 +135,7 @@ function addItem() {
 
   //limite de 5 entradas de dados
   if(tasks.length >= 5){
-    alert("limite de entradas excedida!");
+    alert("Você pode adicionar até 5 tarefas. Remova uma para adicionar outra.");
     return;
   }
 
