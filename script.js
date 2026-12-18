@@ -84,7 +84,7 @@ function renderTasks() {
 function updateCounters() {
   total.textContent = "Total de tarefas: " + tasks.length;
   pending.textContent = "Pendentes: " + tasks.filter(task => !task.completed).length;
-  done.textContent = "Concluidas: " + tasks.filter(task => task.completed).length;
+  done.textContent = "Concluídas: " + tasks.filter(task => task.completed).length;
 }
 
 // Mesmas regras para criar e editar; a tarefa atual não é uma duplicata.
