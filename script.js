@@ -128,10 +128,14 @@ function addItem() {
 
   if (text === "") {
     alert("Digite um item válido");
+    input.focus();
     return;
   }
 
-  if (!isValidTaskText(text)) return;
+  if (!isValidTaskText(text)) {
+    input.focus();
+    return;
+  }
 
   //limite de 5 entradas de dados
   if(tasks.length >= 5){
