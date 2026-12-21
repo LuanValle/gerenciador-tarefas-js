@@ -72,6 +72,7 @@ for (const value of [null, '', '   ']) {
     const app = startApp(initial, value);
     edit(app);
     assert.deepEqual(app.stored(), initial);
+    assert.deepEqual(app.alerts, value === null ? [] : ["Digite um título para a tarefa."]);
   });
 }
 test('editing normalizes whitespace and case, preserves completion and order', () => {
