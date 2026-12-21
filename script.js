@@ -62,9 +62,12 @@ function renderTasks() {
       event.stopImmediatePropagation();
       const textoNovo = prompt("editar texto ");
       if(textoNovo === null)return;
-      if(textoNovo.trim() === "")return;
 
       const text = textoNovo.trim();
+      if (text === "") {
+        alert("Digite um título para a tarefa.");
+        return;
+      }
       if (!isValidTaskText(text, i)) return;
 
       tasks[i].text = text.toLowerCase();
