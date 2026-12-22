@@ -367,3 +367,26 @@ test('bulk removal removes a renamed completed task and preserves pending tasks'
   assert.equal(app.elements.done.textContent, 'Concluidas: 0');
   assert.equal(app.elements.pending.textContent, 'Pendentes: 1');
 });
+
+test('removing all completed tasks resets counters and allows a new pending task after restart', () => {
+  const storage = { tasks: JSON.stringify([
+    { text: 'estudar', completed: true },
+    { text: 'treinar', completed: true },
+  ]) };
+  const app = startApp([], null, storage);
+  app.elements.removecompleted.click();
+  assert.deepEqual(app.stored(), []);
+  assert.equal(app.elements.total.textContent, 'Total de tarefas: 0');
+  assert.equal(app.elements.pending.textContent, 'Pendentes: 0');
+  assert.equal(app.elements.done.textContent, 'Concluidas: 0');
+
+  const reloaded = startApp([], null, storage);
+  assert.equal(reloaded.elements.list.children[0].textContent, 'Nenhuma tarefa adicionada ainda.');
+  reloaded.elements.itemInput.value = ' Ler Livro ';
+  reloaded.elements.addBtn.click();
+  assert.deepEqual(reloaded.stored(), [{ text: 'ler livro', completed: false }]);
+  assert.deepEqual(reloaded.elements.list.children.map(row => row.textContent), ['ler livro']);
+  assert.equal(reloaded.elements.total.textContent, 'Total de tarefas: 1');
+  assert.equal(reloaded.elements.pending.textContent, 'Pendentes: 1');
+  assert.equal(reloaded.elements.done.textContent, 'Concluidas: 0');
+});
